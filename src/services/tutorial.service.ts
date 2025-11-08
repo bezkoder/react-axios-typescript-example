@@ -14,11 +14,11 @@ class TutorialDataService {
     return http.post<ITutorialData>("/tutorials", data);
   }
 
-  update(data: ITutorialData, id: any) {
-    return http.put<any>(`/tutorials/${id}`, data);
+  update(id: string, data: ITutorialData) {
+    return http.put<ITutorialData>(`/tutorials/${id}`, data);
   }
 
-  delete(id: any) {
+  delete(id: string) {
     return http.delete<any>(`/tutorials/${id}`);
   }
 
