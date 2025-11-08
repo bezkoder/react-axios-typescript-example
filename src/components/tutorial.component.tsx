@@ -85,7 +85,7 @@ export default class Tutorial extends Component<Props, State> {
       published: status,
     };
 
-    TutorialDataService.update(data, this.state.currentTutorial.id)
+    TutorialDataService.update(this.state.currentTutorial.id!, data)
       .then((response: any) => {
         this.setState((prevState) => ({
           currentTutorial: {
@@ -103,8 +103,8 @@ export default class Tutorial extends Component<Props, State> {
 
   updateTutorial() {
     TutorialDataService.update(
-      this.state.currentTutorial,
-      this.state.currentTutorial.id
+      this.state.currentTutorial.id!,
+      this.state.currentTutorial
     )
       .then((response: any) => {
         console.log(response.data);
@@ -118,7 +118,7 @@ export default class Tutorial extends Component<Props, State> {
   }
 
   deleteTutorial() {
-    TutorialDataService.delete(this.state.currentTutorial.id)
+    TutorialDataService.delete(this.state.currentTutorial.id!)
       .then((response: any) => {
         console.log(response.data);
         this.props.history.push("/tutorials");
